@@ -1,6 +1,6 @@
 import ExternalLink from "@/components/ExternalLink";
 import Layout from "@/components/Layout";
-import { discordInviteLink } from "@/domain/constants";
+import { discordInviteLink, paypalLink } from "@/domain/constants";
 import { getMetadata } from "@/utils/metadata";
 import { Center, Stack, Text, Title } from "@mantine/core";
 import { Metadata } from "next";
@@ -47,11 +47,9 @@ export default function Page() {
           </Text>
           <Title order={2}>Financement</Title>
           <Text ta="justify">
-            {`Le site est gratuit d'utilisation. Si vous souhaitez soutenir le travail de Clément, le développeur et administrateur du site, il est possible de faire un don via Kofi
-            ici : `}
-            <ExternalLink href="https://ko-fi.com/clementroig">
-              https://ko-fi.com/clementroig
-            </ExternalLink>
+            {`Bien que notre travail soit bénévole, l'hébergement du site ainsi que son nom de domaine nous coûte de l'argent tous les mois. Nous nous tournons donc vers vous, notre communauté, pour financer l'agenda. 
+            Il est possible de faire un don via PayPal ici : `}
+            <ExternalLink href={paypalLink}>{paypalLink}</ExternalLink>
           </Text>
         </Stack>
       </Center>

@@ -1,26 +1,30 @@
 import React from "react";
 import {
   Anchor,
-  Box,
   Text,
   Paper,
   Flex,
-  useMantineTheme,
   ActionIcon,
   Group,
   Stack,
 } from "@mantine/core";
-import KofiButton from "kofi-button";
-import { IconBrandDiscord, IconBrandFacebook } from "@tabler/icons-react";
+import {
+  IconBrandDiscord,
+  IconBrandFacebook,
+  IconBrandPaypal,
+} from "@tabler/icons-react";
 import Link from "next/link";
-import { discordInviteLink, facebookLink } from "@/domain/constants";
+import {
+  discordInviteLink,
+  facebookLink,
+  paypalLink,
+} from "@/domain/constants";
 import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import ExternalLink from "@/components/ExternalLink";
 
 export default function Footer() {
   const { status } = useSession();
-  const theme = useMantineTheme();
   const router = useRouter();
 
   const handleSignOut = async () => {
@@ -65,17 +69,18 @@ export default function Footer() {
                 </Anchor>
               )}
             </Text>
-            <Box>
-              <KofiButton
-                color={theme.colors.primary[6]}
-                title="Achetez-moi un café"
-                kofiID="clementroig"
-              />
-            </Box>
             <Group>
               <ActionIcon
                 component={Link}
-                aria-label="Rejoignez-nous sur Discord"
+                aria-label="Faire un don via PayPal"
+                href={paypalLink}
+                target="_blank"
+              >
+                <IconBrandPaypal />
+              </ActionIcon>
+              <ActionIcon
+                component={Link}
+                aria-label="Nous rejoindre sur Discord"
                 href={discordInviteLink}
                 target="_blank"
               >
@@ -83,7 +88,7 @@ export default function Footer() {
               </ActionIcon>
               <ActionIcon
                 component={Link}
-                aria-label="Suivez-nous sur Facebook"
+                aria-label="Nous suivre sur Facebook"
                 href={facebookLink}
                 target="_blank"
               >
