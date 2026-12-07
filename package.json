@@ -42,7 +42,7 @@
     "cloudinary": "^2.8.0",
     "country-region-data": "^4.0.0",
     "dayjs": "^1.11.13",
-    "image-type": "^6.0.0",
+    "image-type": "^6.1.0",
     "jose": "^6.0.8",
     "next": "^16.3.4",
     "next-auth": "^4.24.15",
