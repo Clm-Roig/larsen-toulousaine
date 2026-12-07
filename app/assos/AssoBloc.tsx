@@ -9,7 +9,7 @@ interface AssoBlocProps {
 }
 
 export default function AssoBloc({ organization }: AssoBlocProps) {
-  const { id, link, logoUrl, name } = organization;
+  const { id, logoUrl, name } = organization;
   const logoContent = logoUrl ? (
     <Image
       src={logoUrl}
@@ -28,15 +28,9 @@ export default function AssoBloc({ organization }: AssoBlocProps) {
 
   return (
     <Box ta="center" w={{ base: "100%", xs: "50%", md: "30%", xl: "20%" }}>
-      {link ? (
-        <>
-          <Link href={`assos/${id}`} style={{ textDecoration: "none" }}>
-            <Box td="none">{logoContent}</Box>
-          </Link>
-        </>
-      ) : (
+      <Link href={`assos/${id}`} style={{ textDecoration: "none" }}>
         <Box td="none">{logoContent}</Box>
-      )}
+      </Link>
       {logoUrl && <Text fs="italic">{name}</Text>}
     </Box>
   );
