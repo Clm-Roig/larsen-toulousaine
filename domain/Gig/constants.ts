@@ -9,4 +9,4 @@ export const DEFAULT_IMG_RESIZE_OPTIONS: ResizeOptions = {
   width: IMG_MAX_WIDTH,
   withoutEnlargement: true,
 };
-export const GIGS_STALE_TIME_IN_MS = 5 * 60 * 1000;
+export const GIGS_STALE_TIME_IN_MS = 1000 * 60 * 5; // 5min
