@@ -1,12 +1,8 @@
 import { CustomError } from "@/domain/apiErrors";
 import axios, { isAxiosError } from "axios";
 
-const isServer = typeof window === "undefined";
-
-export const api = axios.create({
-  baseURL: isServer
-    ? `http://127.0.0.1:${process.env.PORT ?? 3000}/api`
-    : (process.env.NEXT_PUBLIC_API_URL ?? "/api"),
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api",
   headers: {
     "Content-type": "application/json",
   },
