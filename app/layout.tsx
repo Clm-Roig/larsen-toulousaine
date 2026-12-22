@@ -13,12 +13,6 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import {
-  genresQuery,
-  organizationsQuery,
-  placesQuery,
-  usersQuery,
-} from "@/domain/queries";
 
 export const metadata: Metadata = getMetadata();
 
@@ -29,24 +23,12 @@ export const viewport: Viewport = {
   themeColor: themeColor,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const queryClient = new QueryClient();
-
-  // SSR prefetching
-  try {
-    await Promise.all([
-      queryClient.prefetchQuery(genresQuery),
-      queryClient.prefetchQuery(organizationsQuery),
-      queryClient.prefetchQuery(placesQuery),
-      queryClient.prefetchQuery(usersQuery),
-    ]);
-  } catch (e) {
-    console.error(e);
-  }
 
   return (
     <html lang="fr" {...mantineHtmlProps}>
