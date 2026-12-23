@@ -11,6 +11,7 @@ import { PrismaClientValidationError } from "@prisma/client/runtime/library";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { EditGenreArgs } from "@/domain/Genre/Genre.webService";
+import { revalidateTag } from "next/cache";
 
 export async function PUT(request: NextRequest) {
   let body: EditGenreArgs;
@@ -33,7 +34,7 @@ export async function PUT(request: NextRequest) {
         color: color,
       }),
     });
-
+    revalidateTag("genres", { expire: 0 });
     return NextResponse.json(updatedGenre);
   } catch (error) {
     console.error(error);
@@ -66,7 +67,7 @@ export async function DELETE(
         id: id,
       },
     });
-
+    revalidateTag("genres", { expire: 0 });
     return new Response(null, { status: 204 });
   } catch (error) {
     console.error(error);

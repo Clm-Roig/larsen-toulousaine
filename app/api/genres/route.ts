@@ -10,9 +10,13 @@ import { authOptions } from "@/utils/authOptions";
 import { Prisma } from "@prisma/client";
 import { PrismaClientValidationError } from "@prisma/client/runtime/library";
 import { getServerSession } from "next-auth";
+import { cacheLife, cacheTag, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function GET() {
+async function getCachedGenres() {
+  "use cache";
+  cacheLife("days");
+  cacheTag("genres");
   const genres = await prisma.genre.findMany({
     orderBy: {
       name: "asc",
@@ -25,14 +29,20 @@ export async function GET() {
       },
     },
   });
+
+  return genres.map((g) => {
+    const genreWithoutCount = { ...g, _count: undefined };
+    return {
+      ...genreWithoutCount,
+      count: g._count.bands,
+    };
+  });
+}
+
+export async function GET() {
+  const genres = await getCachedGenres();
   return NextResponse.json({
-    genres: genres.map((g) => {
-      const genreWithoutCount = { ...g, _count: undefined };
-      return {
-        ...genreWithoutCount,
-        count: g._count.bands,
-      };
-    }),
+    genres,
   });
 }
 
@@ -60,6 +70,7 @@ export async function POST(request: NextRequest) {
         },
       },
     });
+    revalidateTag("genres", { expire: 0 });
     return NextResponse.json(createdGenre);
   } catch (error) {
     console.error(error);
