@@ -11,6 +11,7 @@ import { Prisma } from "@prisma/client";
 import { PrismaClientValidationError } from "@prisma/client/runtime/library";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 
 export async function PUT(request: NextRequest) {
   let body: EditPlaceArgs;
@@ -51,7 +52,7 @@ export async function PUT(request: NextRequest) {
         website: website,
       }),
     });
-
+    revalidateTag("places", { expire: 0 });
     return NextResponse.json(updatedPlace);
   } catch (error) {
     console.error(error);
@@ -84,7 +85,7 @@ export async function DELETE(
         id: id,
       },
     });
-
+    revalidateTag("places", { expire: 0 });
     return new Response(null, { status: 204 });
   } catch (error) {
     console.error(error);

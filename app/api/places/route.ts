@@ -12,6 +12,25 @@ import { Prisma } from "@prisma/client";
 import { PrismaClientValidationError } from "@prisma/client/runtime/library";
 import { authOptions } from "@/utils/authOptions";
 import { getPrismaOrderByFromRequest } from "@/app/api/utils/orderBy";
+import { cacheLife, cacheTag, revalidateTag } from "next/cache";
+
+async function getCachedPlaces(
+  // Pass a canonical sort signature (or normalized orderBy) so the cache key stays deterministic
+  orderBy: Prisma.PlaceOrderByWithRelationInput[],
+) {
+  "use cache";
+  cacheLife("days");
+  cacheTag("places");
+  const places = await prisma.place.findMany({
+    orderBy: orderBy,
+    include: {
+      _count: {
+        select: { gigs: true },
+      },
+    },
+  });
+  return places;
+}
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -23,15 +42,8 @@ export async function GET(request: NextRequest) {
     order: order,
     sortBy: sortBy,
     defaultSort: { name: "asc" },
-  });
-  const places = await prisma.place.findMany({
-    orderBy: orderBy,
-    include: {
-      _count: {
-        select: { gigs: true },
-      },
-    },
-  });
+  }) as Prisma.PlaceOrderByWithRelationInput[];
+  const places = await getCachedPlaces(orderBy);
   return NextResponse.json({
     places: places,
   });
@@ -61,6 +73,7 @@ export async function POST(request: NextRequest) {
         },
       },
     });
+    revalidateTag("places", { expire: 0 });
     return NextResponse.json(createdPlace);
   } catch (error) {
     console.error(error);

@@ -11,7 +11,7 @@ interface SortOptions {
 
 /**
  * Usage: /api/places?sortBy=name&sortBy=placeSize&order=desc&order=asc
- * Will give: [{name: "desc", placeSize: "asc"}]
+ * Will give: [{name: "desc"}, {placeSize: "asc"}]
  *
  * It also handle sorting by  relation aggregate value (example: "gigs._count")
  */
