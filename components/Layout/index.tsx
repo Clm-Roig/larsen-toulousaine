@@ -1,12 +1,10 @@
 "use client";
 
-import { FC, ReactNode } from "react";
+import { FC, ReactNode, Suspense } from "react";
 import Header from "./Header";
 import {
-  Anchor,
   AppShell,
   Box,
-  Breadcrumbs,
   Paper,
   Title,
   Container,
@@ -25,7 +23,7 @@ import classes from "./Layout.module.css";
 import { signOut, useSession } from "next-auth/react";
 import SchemeSwitcher from "@/components/SchemeSwitcher";
 import { IconArrowUp } from "@tabler/icons-react";
-import useBreadcrumbs from "@/hooks/useBreadcrumbs";
+import LayoutBreadcrumbs from "./LayoutBreadcrumbs";
 
 interface Props {
   children: ReactNode;
@@ -38,16 +36,9 @@ const NAVBAR_HEIGHT = 64;
 const Layout: FC<Props> = ({ children, title, withPaper }: Props) => {
   const [scroll, scrollTo] = useWindowScroll();
   const [opened, { toggle }] = useDisclosure(false);
-  const { breadcrumbs } = useBreadcrumbs();
   const router = useRouter();
   const { status } = useSession();
   const { pinned } = useHeadroom({ fixedAt: NAVBAR_HEIGHT * 2 });
-
-  const breadcrumbsItems = breadcrumbs.map((item, index) => (
-    <Anchor href={item.href} key={index} component={Link}>
-      {item.text}
-    </Anchor>
-  ));
 
   const childrenWithTitle = title ? (
     <>
@@ -126,11 +117,9 @@ const Layout: FC<Props> = ({ children, title, withPaper }: Props) => {
         }}
       >
         <Container fluid px={0}>
-          {breadcrumbsItems.length > 0 && (
-            <Box style={{ overflowX: "clip" }}>
-              <Breadcrumbs mb={4}>{breadcrumbsItems}</Breadcrumbs>
-            </Box>
-          )}
+          <Suspense fallback={null}>
+            <LayoutBreadcrumbs />
+          </Suspense>
           {withPaper ? (
             <Paper p="md" mt="sm" shadow="sm">
               {childrenWithTitle}

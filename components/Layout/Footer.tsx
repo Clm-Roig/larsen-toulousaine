@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+
 import {
   Anchor,
   Text,
@@ -22,9 +23,11 @@ import {
 import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import ExternalLink from "@/components/ExternalLink";
+import { useCurrentDate } from "@/hooks/useCurrentDate";
 
 export default function Footer() {
   const { status } = useSession();
+  const currentDate = useCurrentDate();
   const router = useRouter();
 
   const handleSignOut = async () => {
@@ -48,7 +51,7 @@ export default function Footer() {
               <ExternalLink href="https://clm-roig.github.io/">
                 Clément ROIG
               </ExternalLink>{" "}
-              © {new Date().getFullYear()}
+              © {currentDate?.getFullYear()}
               {" | "}
               <ExternalLink href="https://github.com/Clm-Roig/larsen-toulousaine">
                 Code source

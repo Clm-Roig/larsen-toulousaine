@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { use } from "react";
 import { Box, Flex, Stack, Text, Title, Anchor, Skeleton } from "@mantine/core";
 import { getGigImgWidth } from "@/domain/image";
 import {
@@ -24,12 +24,13 @@ import { Permission } from "@/domain/permissions";
 import GigInfoLeft from "@/components/GigInfoLeft";
 
 interface Props {
-  gigSlug: string;
+  params: Promise<{ slug: string }>;
 }
 
 const GIG_POSTER_MAX_HEIGHT = 250;
 
-const GigPage = ({ gigSlug }: Props) => {
+const GigPage = ({ params }: Props) => {
+  const { slug: gigSlug } = use(params);
   const canEditGig = useHasPermission(Permission.EDIT_GIG);
   const router = useRouter();
   const { isXSmallScreen, isSmallScreen } = useScreenSize();
