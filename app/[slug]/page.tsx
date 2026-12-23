@@ -14,6 +14,11 @@ import { MAIN_CITY } from "@/domain/Place/constants";
 import { getMetadata } from "@/utils/metadata";
 import { notFound } from "next/navigation";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
