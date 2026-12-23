@@ -38,13 +38,13 @@ const Genres = () => {
         message: error.message,
       });
     },
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["genres"] });
       notifications.show({
         color: "green",
         message: "Genre édité avec succès !",
       });
       handleOnClose();
-      void queryClient.invalidateQueries({ queryKey: ["genres"] });
     },
   });
 
