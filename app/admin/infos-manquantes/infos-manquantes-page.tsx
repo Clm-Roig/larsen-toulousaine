@@ -25,7 +25,7 @@ export default function InfosManquantesPage() {
       gigs={gigs}
       isLoading={isLoading}
       noGigsFoundMessage={
-        `Aucun concert trouvé pour cette semaine 🙁` +
+        `Aucun concert trouvé🙁` +
         (preferencesSum > 0
           ? "\nVos options masquent peut-être certains concerts..."
           : "")

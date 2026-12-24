@@ -4,18 +4,11 @@ import { Suspense } from "react";
 import OrganizationPage from "./organization-page";
 import { Organization } from "@prisma/client";
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
-
 interface Props {
   params: Promise<{ organizationId: Organization["id"] }>;
 }
 
-export default async function Page({ params }: Props) {
-  const { organizationId } = await params;
-
+export default function Page({ params }: Props) {
   return (
     <Layout withPaper>
       <Box>
@@ -26,7 +19,7 @@ export default async function Page({ params }: Props) {
             </Center>
           }
         >
-          <OrganizationPage organizationId={organizationId} />
+          <OrganizationPage params={params} />
         </Suspense>
       </Box>
     </Layout>

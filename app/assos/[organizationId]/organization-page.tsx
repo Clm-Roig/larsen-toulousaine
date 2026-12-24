@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { use, useEffect } from "react";
 import {
   Box,
   Flex,
@@ -23,7 +23,7 @@ import useBreadcrumbs from "@/hooks/useBreadcrumbs";
 import TopMenuBox from "@/components/GigList/GigCard/TopMenuBox";
 import { IconDots, IconEdit, IconTrash } from "@tabler/icons-react";
 import useSearchParams from "@/hooks/useSearchParams";
-import useDeleteBand from "@/hooks/useDeleteBand";
+import useDeleteOrganization from "@/hooks/useDeleteOrganization";
 import { useRouter } from "next/navigation";
 import useHasPermission from "@/hooks/useHasPermission";
 import { Permission } from "@/domain/permissions";
@@ -40,10 +40,11 @@ import OrganizationInfo from "@/components/OrganizationInfo";
 const iconStyle = { width: rem(16), height: rem(16) };
 
 interface Props {
-  organizationId: Organization["id"];
+  params: Promise<{ organizationId: Organization["id"] }>;
 }
 
-const OrganizationPage = ({ organizationId }: Props) => {
+const OrganizationPage = ({ params }: Props) => {
+  const { organizationId } = use(params);
   const canEditOrganization = useHasPermission(Permission.EDIT_ORGANIZATION);
   const router = useRouter();
   const { searchParams, setSearchParams } = useSearchParams();
@@ -77,14 +78,15 @@ const OrganizationPage = ({ organizationId }: Props) => {
   };
   const { isPending, mutate: editOrganization } =
     useEditOrganization(onEditSuccess);
-  const { isPending: isDeletePending, mutate: deleteBand } =
-    useDeleteBand(onDeleteSucess);
+  const { isPending: isDeletePending, mutate: deleteOrganization } =
+    useDeleteOrganization(onDeleteSucess);
 
   useEffect(() => {
     // On query success, update breadcrumb with organization name (instead of id)
     if (
       isSuccess &&
       organization?.name &&
+      breadcrumbs.length > 0 &&
       breadcrumbs[breadcrumbs.length - 1].text !== organization.name // to avoid infinite loop
     ) {
       setBreadcrumbs([
@@ -163,13 +165,13 @@ const OrganizationPage = ({ organizationId }: Props) => {
                 disabled={!isDeletable}
                 leftSection={<IconTrash style={iconStyle} />}
                 onClick={() => {
-                  deleteBand(organizationId);
+                  deleteOrganization(organizationId);
                 }}
               >
                 {isDeletable ? (
                   "Supprimer"
                 ) : (
-                  <Tooltip label="Ce groupe est à l'affiche d'au moins un concert : vous ne pouvez pas le supprimer.">
+                  <Tooltip label="Cette association a organisé au moins un concert : vous ne pouvez pas la supprimer.">
                     <span>Supprimer</span>
                   </Tooltip>
                 )}
