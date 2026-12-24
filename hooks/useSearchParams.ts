@@ -25,7 +25,8 @@ export default function useSearchParams() {
       urlSearchParams.set(key, String(value));
     }
 
-    router.push(`${pathname}?${urlSearchParams.toString()}`);
+    const query = urlSearchParams.toString();
+    router.push(query ? `${pathname}?${query}` : pathname);
   };
   return { searchParams, setSearchParams };
 }
