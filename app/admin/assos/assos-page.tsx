@@ -51,7 +51,7 @@ const Assos = () => {
   // Search organizations query
   const {
     data,
-    error: getBandsError,
+    error: getOrgsError,
     isFetching,
     isError,
   } = useQuery<{ organizations: OrganizationWithGigCount[]; count: number }>({
@@ -145,7 +145,7 @@ const Assos = () => {
           opened={editOpened}
         />
       </Center>
-      {isError && <Alert color="red">{getBandsError.message}</Alert>}
+      {isError && <Alert color="red">{getOrgsError.message}</Alert>}
 
       <Modal
         opened={deleteOpened}
