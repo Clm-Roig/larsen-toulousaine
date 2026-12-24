@@ -16,6 +16,7 @@ import { V_SEPARATOR, capitalize, formatFrenchPrice } from "@/utils/utils";
 import { Band, Gig } from "@prisma/client";
 import dayjs from "@/lib/dayjs";
 import { PlacePreview } from "@/domain/Place/Place.type";
+import { appTimezone } from "../constants";
 
 const slugReplacements: { replaced: string; replacer: string }[] = [
   { replaced: " ", replacer: "-" },
@@ -44,7 +45,7 @@ export const computeGigSlug = (gig: {
     );
   };
   const { bands, date, name } = gig;
-  const dateObj = dayjs(date).tz("Europe/Paris");
+  const dateObj = dayjs(date).tz(appTimezone);
   if (name) {
     return `${dateObj.format("YYYY")}_${normalizeString(name)}`;
   }

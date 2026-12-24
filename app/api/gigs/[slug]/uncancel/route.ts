@@ -8,6 +8,7 @@ import prisma from "@/lib/prisma";
 import { PrismaClientValidationError } from "@prisma/client/runtime/library";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateGigsCache } from "@/app/api/utils/gigs";
 
 export async function POST(
   request: NextRequest,
@@ -20,7 +21,7 @@ export async function POST(
     return toResponse(mustBeAuthenticatedError);
   }
   try {
-    await prisma.gig.update({
+    const updatedGig = await prisma.gig.update({
       where: {
         slug: slug,
       },
@@ -28,6 +29,7 @@ export async function POST(
         isCanceled: false,
       },
     });
+    revalidateGigsCache(updatedGig.date);
     return new Response(null, { status: 204 });
   } catch (error) {
     console.error(error);

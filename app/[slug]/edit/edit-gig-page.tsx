@@ -26,13 +26,16 @@ export default function EditGig({ params }: Props) {
 
   const { mutate, isPending: isEditPending } = useMutation({
     mutationFn: async (values: EditGigArgs) => await editGig(values),
-    onSuccess: (editedGig) => {
+    onSuccess: async (editedGig) => {
+      await queryClient.invalidateQueries({ queryKey: ["gigs"] });
+      await queryClient.invalidateQueries({
+        queryKey: ["gig", editedGig.slug],
+      });
       const gigTypeText = editedGig.name ? "Festival" : "Concert";
       notifications.show({
         color: "green",
         message: `${gigTypeText} édité avec succès !`,
       });
-      void queryClient.invalidateQueries({ queryKey: ["gigs"] });
       router.push(`/${editedGig.slug}`);
     },
     onError: (error, variables) => {

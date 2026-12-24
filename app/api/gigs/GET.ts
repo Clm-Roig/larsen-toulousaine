@@ -4,7 +4,11 @@ import dayjs from "@/lib/dayjs";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
-import { flattenGigBands, gigListOrderBy } from "@/app/api/utils/gigs";
+import {
+  flattenGigBands,
+  getGigsCacheKeyFromTwoDates,
+  gigListOrderBy,
+} from "@/app/api/utils/gigs";
 import { endOf, startOf } from "@/utils/date";
 import { headers } from "next/headers";
 import {
@@ -12,6 +16,7 @@ import {
   toFacebookMarkdown,
 } from "@/domain/Gig/Gig.service";
 import { GigMinimal, GigPreview, MarkdownGigs } from "@/domain/Gig/Gig.type";
+import { cacheLife, cacheTag } from "next/cache";
 
 // See GigPreview (& BandPreview & PlacePreview)
 const defaultSelect = {
@@ -55,6 +60,14 @@ const defaultSelect = {
   },
 } satisfies Prisma.GigSelect;
 
+async function getCachedMonthGigs(from: string, to: string, monthKey: string) {
+  "use cache";
+  cacheTag("gigs", monthKey);
+  cacheLife("hours");
+
+  return getGigsByDateFromTo(from, to, false);
+}
+
 async function GET(request: NextRequest): Promise<
   NextResponse<
     | { gigs: GigPreview[] } // by date (from => to)
@@ -85,7 +98,14 @@ async function GET(request: NextRequest): Promise<
 
   // Get a gig list from/to a date
   if (from && to) {
-    const gigs = await getGigsByDateFromTo(from, to, !user);
+    const monthKey = getGigsCacheKeyFromTwoDates(from, to);
+    const allGigs = monthKey
+      ? await getCachedMonthGigs(from, to, monthKey)
+      : await getGigsByDateFromTo(from, to, false);
+
+    // Remove not safe gigs for unauthenticated user
+    const gigs = user ? allGigs : allGigs.filter((g) => g.place.isSafe);
+
     if (acceptHeader === "text/markdown") {
       const filteredGigs = gigs.filter((g) => g.place.isSafe && !g.isCanceled);
       const lineBreak = "\\n\\n";

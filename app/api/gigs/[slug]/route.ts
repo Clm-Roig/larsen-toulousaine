@@ -20,7 +20,11 @@ import {
   GIG_POSTERS_FOLDER_NAME,
   storeImage,
 } from "@/app/api/utils/image";
-import { flattenGigBands, completeGigInclude } from "@/app/api/utils/gigs";
+import {
+  flattenGigBands,
+  completeGigInclude,
+  revalidateGigsCache,
+} from "@/app/api/utils/gigs";
 import {
   invalidImageUrlError,
   tooBigImageFileError,
@@ -206,6 +210,7 @@ export async function PUT(request: NextRequest) {
       }),
       include: { bands: true },
     });
+    revalidateGigsCache(updatedGig.date);
     return NextResponse.json(updatedGig);
   } catch (error) {
     console.error(error);
@@ -249,17 +254,19 @@ export async function DELETE(
         slug: slug,
       },
     });
+    if (!toBeDeletedGig) {
+      return new Response(null, { status: 404 });
+    }
     await prisma.gig.delete({
       where: {
         slug: slug,
       },
     });
-    if (toBeDeletedGig) {
-      await deleteImageOnCloudinary(
-        toBeDeletedGig.imageUrl,
-        GIG_POSTERS_FOLDER_NAME,
-      );
-    }
+    await deleteImageOnCloudinary(
+      toBeDeletedGig.imageUrl,
+      GIG_POSTERS_FOLDER_NAME,
+    );
+    revalidateGigsCache(toBeDeletedGig.date);
     return new Response(null, { status: 204 });
   } catch (error) {
     console.error(error);

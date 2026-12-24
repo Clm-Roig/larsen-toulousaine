@@ -331,6 +331,7 @@ export default function GigForm({ gig, isLoading, onSubmit }: Props) {
             />
             <PlaceSelect
               places={places ?? []}
+              required
               style={{ flex: 1 }}
               {...form.getInputProps("placeId")}
             />

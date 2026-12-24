@@ -32,6 +32,8 @@ import {
   LOCAL_COUNTRY_CODE,
   LOCAL_REGION_CODE,
 } from "@/domain/Place/constants";
+import { revalidateTag } from "next/cache";
+import { revalidateGigsCache } from "../utils/gigs";
 
 async function POST(request: NextRequest) {
   const { user } = (await getServerSession(authOptions)) ?? {};
@@ -76,6 +78,7 @@ async function POST(request: NextRequest) {
             regionCode: isLocal ? LOCAL_REGION_CODE : undefined,
           },
         });
+        revalidateTag("bands", { expire: 0 });
         return { ...createdBand, order: order };
       }),
     );
@@ -137,6 +140,7 @@ async function POST(request: NextRequest) {
       }),
       include: { bands: true },
     });
+    revalidateGigsCache(createdGig.date);
     return NextResponse.json(createdGig);
   } catch (error) {
     // console.error(error);

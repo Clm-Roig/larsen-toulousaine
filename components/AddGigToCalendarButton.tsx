@@ -10,6 +10,7 @@ import {
   AddToCalendarButtonType,
 } from "add-to-calendar-button-react";
 import dayjs from "@/lib/dayjs";
+import { appTimezone } from "@/domain/constants";
 
 type Props = {
   gig: GigPreview;
@@ -56,7 +57,7 @@ export default function AddGigToCalendarButton({
       }
       startDate={dayjs(date).format("YYYY-MM-DD")}
       endDate={dayjs(endDate ?? date).format("YYYY-MM-DD")}
-      timeZone="Europe/Paris"
+      timeZone={appTimezone}
       images={imageUrl ? [imageUrl] : []}
       description={getGigCalendarDescription(gig)}
       {...calendarProps}

@@ -56,7 +56,8 @@ export default function GigMenu({ afterDeleteCallback, gig }: Props) {
         message: error.message,
       }),
     onSuccess: async () => {
-      await queryClient.refetchQueries({ queryKey: ["gigs"] });
+      await queryClient.invalidateQueries({ queryKey: ["gigs"] });
+      await queryClient.invalidateQueries({ queryKey: ["gig", slug] });
       notifications.show({
         color: "green",
         message: "Concert supprimé avec succès !",
@@ -82,12 +83,14 @@ export default function GigMenu({ afterDeleteCallback, gig }: Props) {
       });
     },
     onSuccess: async () => {
+      // TODO: "gigs" as a queryKey is too broad
+      await queryClient.invalidateQueries({ queryKey: ["gigs"] });
+      await queryClient.invalidateQueries({ queryKey: ["gig", slug] });
       const verb = isCanceled ? "désannulé" : "annulé";
       notifications.show({
         color: "green",
         message: `Concert ${verb} avec succès !`,
       });
-      await queryClient.refetchQueries({ queryKey: ["gig", slug] });
     },
   });
 
@@ -108,11 +111,13 @@ export default function GigMenu({ afterDeleteCallback, gig }: Props) {
         });
       },
       onSuccess: async () => {
+        // TODO: "gigs" as a queryKey is too broad
+        await queryClient.invalidateQueries({ queryKey: ["gigs"] });
+        await queryClient.invalidateQueries({ queryKey: ["gig", slug] });
         notifications.show({
           color: "green",
           message: `Concert marqué comme "${soldOutToString(isSoldOut)}" avec succès !`,
         });
-        await queryClient.refetchQueries({ queryKey: ["gig", slug] });
       },
     });
 
