@@ -38,13 +38,13 @@ const Lieux = () => {
         message: error.message,
       });
     },
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["places"] });
       notifications.show({
         color: "green",
         message: "Lieu édité avec succès !",
       });
       handleOnClose();
-      void queryClient.invalidateQueries({ queryKey: ["places"] });
     },
   });
 

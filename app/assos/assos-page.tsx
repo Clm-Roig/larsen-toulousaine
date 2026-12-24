@@ -30,7 +30,7 @@ const AssoGrid = dynamic(() => import("@/app/assos/AssoGrid"), {
 export default function Page() {
   const {
     data: organizations,
-    error: getPlacesError,
+    error: orgsError,
     isError,
   } = useQuery(organizationsQuery);
 
@@ -43,7 +43,7 @@ export default function Page() {
       {isError && (
         <Alert color="red">
           Il y a eu une erreur lors du chargement des associations.{" "}
-          {getPlacesError.message}
+          {orgsError.message}
         </Alert>
       )}
       {organizations && <AssoGrid organizations={organizations} />}
