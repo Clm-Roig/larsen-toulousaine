@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { use, useEffect } from "react";
 import {
   Box,
   Flex,
@@ -36,10 +36,11 @@ import { Permission } from "@/domain/permissions";
 const iconStyle = { width: rem(16), height: rem(16) };
 
 interface Props {
-  bandId: string;
+  params: Promise<{ bandId: string }>;
 }
 
-const BandPage = ({ bandId }: Props) => {
+const BandPage = ({ params }: Props) => {
+  const { bandId } = use(params);
   const canEditBand = useHasPermission(Permission.EDIT_BAND);
   const router = useRouter();
   const { searchParams, setSearchParams } = useSearchParams();
@@ -67,18 +68,19 @@ const BandPage = ({ bandId }: Props) => {
     await refetch();
   };
 
-  const onDeleteSucess = () => {
+  const onDeleteSuccess = () => {
     router.back();
   };
   const { isPending, mutate: editBand } = useEditBand(onEditSuccess);
   const { isPending: isDeletePending, mutate: deleteBand } =
-    useDeleteBand(onDeleteSucess);
+    useDeleteBand(onDeleteSuccess);
 
   useEffect(() => {
     // On query success, update breadcrumb with band name (instead of band id)
     if (
       isSuccess &&
       band?.name &&
+      breadcrumbs.length > 0 &&
       breadcrumbs[breadcrumbs.length - 1].text !== band.name // to avoid infinite loop
     ) {
       setBreadcrumbs([

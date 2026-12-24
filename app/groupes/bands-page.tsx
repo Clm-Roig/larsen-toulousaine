@@ -90,7 +90,7 @@ const Bands = () => {
   const { isPending, mutate } = useEditBand(handleOnClose);
 
   const { isPending: isDeletePending, mutate: handleOnDelete } =
-    useDeleteBand();
+    useDeleteBand(closeDelete);
 
   const handleOnSearchedNameChange = (name: string) => {
     handleOnSetPage(1);
@@ -124,7 +124,6 @@ const Bands = () => {
   const handleOnDeleteBand = () => {
     if (deletedBand) {
       handleOnDelete(deletedBand.id);
-      closeDelete();
     }
   };
 

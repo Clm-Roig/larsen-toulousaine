@@ -24,36 +24,21 @@ export default function useWeekGigs() {
     staleTime: GIGS_STALE_TIME_IN_MS,
   });
 
-  // Prefetch next week gigs
+  // Prefetch next & previous week gigs
   useEffect(() => {
-    const nextWeekStart = dayjs(selectedWeekStart).add(1, "week").toDate();
-    const nextWeekEnd = dayjs(selectedWeekEnd).add(1, "week").toDate();
-    void queryClient.prefetchQuery({
-      queryKey: [
-        "gigs",
-        nextWeekStart.toISOString(),
-        nextWeekEnd.toISOString(),
-      ],
-      queryFn: async () => await getGigs(nextWeekStart, nextWeekEnd),
-      staleTime: GIGS_STALE_TIME_IN_MS,
-    });
-  }, [queryClient, selectedWeekEnd, selectedWeekStart]);
+    const start = dayjs(selectedWeekStart);
+    const end = dayjs(selectedWeekEnd);
 
-  // Prefetch previous week gigs
-  useEffect(() => {
-    const previousWeekStart = dayjs(selectedWeekStart)
-      .subtract(1, "week")
-      .toDate();
-    const previousWeekEnd = dayjs(selectedWeekEnd).subtract(1, "week").toDate();
-    void queryClient.prefetchQuery({
-      queryKey: [
-        "gigs",
-        previousWeekStart.toISOString(),
-        previousWeekEnd.toISOString(),
-      ],
-      queryFn: async () => await getGigs(previousWeekStart, previousWeekEnd),
-      staleTime: GIGS_STALE_TIME_IN_MS,
-    });
+    for (const offset of [-1, 1]) {
+      const weekStart = start.add(offset, "week").toDate();
+      const weekEnd = end.add(offset, "week").toDate();
+
+      void queryClient.prefetchQuery({
+        queryKey: ["gigs", weekStart.toISOString(), weekEnd.toISOString()],
+        queryFn: async () => await getGigs(weekStart, weekEnd),
+        staleTime: GIGS_STALE_TIME_IN_MS,
+      });
+    }
   }, [queryClient, selectedWeekEnd, selectedWeekStart]);
 
   const filteredGigs = useFilteredGigs(gigs ?? []);
