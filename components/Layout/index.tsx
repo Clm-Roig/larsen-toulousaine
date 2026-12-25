@@ -109,8 +109,8 @@ const Layout: FC<Props> = ({ children, title, withPaper }: Props) => {
       <AppShell.Main
         // Keep in sync with <AppShell> padding above
         pt={{
-          base: `calc(${rem(64)} + var(--mantine-spacing-xs))`,
-          sm: `calc(${rem(64)} + var(--mantine-spacing-md))`,
+          base: `calc(${rem(NAVBAR_HEIGHT)} + var(--mantine-spacing-xs))`,
+          sm: `calc(${rem(NAVBAR_HEIGHT)} + var(--mantine-spacing-md))`,
         }}
       >
         <Container fluid px={0}>
