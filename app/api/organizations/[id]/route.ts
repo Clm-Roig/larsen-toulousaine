@@ -90,7 +90,16 @@ export async function PUT(request: NextRequest) {
     return toResponse(tooBigImageFileError);
   }
 
-  const { id, isActive, link, logoUrl, name } = body;
+  const {
+    id,
+    facebookUrl,
+    instagramUrl,
+    isActive,
+    isLocal,
+    link,
+    logoUrl,
+    name,
+  } = body;
   try {
     const previousOrganization = await prisma.organization.findUnique({
       where: { id: id },
@@ -127,7 +136,10 @@ export async function PUT(request: NextRequest) {
     const updatedOrganization = await prisma.organization.update({
       where: { id: id },
       data: Prisma.validator<Prisma.OrganizationUpdateInput>()({
+        facebookUrl: facebookUrl,
+        instagramUrl: instagramUrl,
         isActive: isActive,
+        isLocal: isLocal,
         link: link,
         logoUrl: newLogoUrl,
         name: name,

@@ -122,6 +122,8 @@ export const allBands: BandWithGenres[] = [
     isSafe: true,
     city: "Toulouse",
     countryCode: "FR",
+    facebookUrl: "https://facebook.com/someFacebookPage",
+    instagramUrl: "https://instagram.com/someInstagramProfile",
     regionCode: "OCC",
   },
   {
@@ -134,9 +136,11 @@ export const allBands: BandWithGenres[] = [
     isATribute: false,
     isLocal: true,
     isSafe: true,
-    countryCode: "FR",
-    regionCode: "OCC",
     city: null,
+    countryCode: "FR",
+    facebookUrl: null,
+    instagramUrl: null,
+    regionCode: "OCC",
   },
   {
     id: "cloevz8el0051rmukb32qe4r6",
@@ -148,9 +152,11 @@ export const allBands: BandWithGenres[] = [
     isATribute: false,
     isLocal: false,
     isSafe: true,
-    countryCode: null,
-    regionCode: null,
     city: null,
+    countryCode: null,
+    facebookUrl: null,
+    instagramUrl: null,
+    regionCode: null,
   },
 ];
 

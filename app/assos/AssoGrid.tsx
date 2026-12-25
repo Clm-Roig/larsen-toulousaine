@@ -13,8 +13,10 @@ export default function AssoGrid({
 }: {
   organizations: Organization[];
 }) {
-  // Filter out inactive organizations before shuffling
-  const shuffledOrgs = shuffle(organizations.filter((o) => o.isActive));
+  // Filter out inactive and non-local organizations before shuffling
+  const shuffledOrgs = shuffle(
+    organizations.filter((o) => o.isActive && o.isLocal),
+  );
 
   return (
     <Flex direction="row" justify="center" wrap="wrap" rowGap="lg" mt="lg">

@@ -1,17 +1,27 @@
-import { Box, Flex, Text, Title } from "@mantine/core";
+import { Box, Flex, Stack, Text, Title } from "@mantine/core";
 import GigList from "./GigList";
 import Metadata from "@/components/Metadata";
 import { GigDateDisplayMode } from "@/domain/Gig/Gig.type";
 import { OrganizationWithGigs } from "@/domain/Organization/Organization.type";
 import ExternalLink from "./ExternalLink";
 import OptimizedImage from "./OptimizedImage";
+import { SocialNetworks } from "./SocialNetworks";
 
 interface Props {
   organization: OrganizationWithGigs;
 }
 
 export default function OrganizationInfo({ organization }: Props) {
-  const { createdAt, gigs, link, logoUrl, name, updatedAt } = organization;
+  const {
+    createdAt,
+    facebookUrl,
+    gigs,
+    instagramUrl,
+    link,
+    logoUrl,
+    name,
+    updatedAt,
+  } = organization;
 
   return (
     <Flex direction="column" w="100%">
@@ -27,13 +37,17 @@ export default function OrganizationInfo({ organization }: Props) {
             />
           </Box>
         )}
-        <Box>
+        <Stack gap="xs" mb="md">
           {!!link && (
             <Text>
               Lien : <ExternalLink href={link}>{link}</ExternalLink>
             </Text>
           )}
-        </Box>
+          <SocialNetworks
+            facebookUrl={facebookUrl}
+            instagramUrl={instagramUrl}
+          />
+        </Stack>
       </Flex>
       <Title order={2} mb="xs">
         Concerts

@@ -16,7 +16,9 @@ import {
 interface Props {
   cityProps?: InputProps;
   countryCodeProps?: SelectProps;
+  facebookUrlProps?: InputProps;
   genreProps: Omit<GenreSelectProps, "maxValues" | "placeholder">;
+  instagramUrlProps?: InputProps;
   isADJProps: Omit<CheckboxProps, "required" | "placeholder">;
   isATributeProps: Omit<CheckboxProps, "required" | "placeholder">;
   isLocalProps: Omit<CheckboxProps, "required" | "placeholder">;
@@ -29,7 +31,9 @@ interface Props {
 
 const cityLabel = "Ville";
 const countryCodeLabel = `Pays`;
+const facebookUrlLabel = "Facebook";
 const genreLabel = `Genres (${MAX_GENRES_PER_BAND} max)`;
+const instagramUrlLabel = "Instagram";
 const isATributeLabel = "Est un groupe tribute";
 const isADJLabel = "Est un DJ";
 const isLocalLabel = "Est un groupe local";
@@ -40,7 +44,9 @@ const regionCodeLabel = `Région`;
 export default function BandFields({
   cityProps,
   countryCodeProps,
+  facebookUrlProps,
   genreProps,
+  instagramUrlProps,
   isATributeProps,
   isADJProps,
   isLocalProps,
@@ -120,6 +126,22 @@ export default function BandFields({
         <TextInput
           {...cityProps}
           {...(withLabels ? { label: cityLabel } : { placeholder: cityLabel })}
+        />
+      )}
+      {facebookUrlProps && (
+        <TextInput
+          {...facebookUrlProps}
+          {...(withLabels
+            ? { label: facebookUrlLabel }
+            : { placeholder: facebookUrlLabel })}
+        />
+      )}
+      {instagramUrlProps && (
+        <TextInput
+          {...instagramUrlProps}
+          {...(withLabels
+            ? { label: instagramUrlLabel }
+            : { placeholder: instagramUrlLabel })}
         />
       )}
     </>

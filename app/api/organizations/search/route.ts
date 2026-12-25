@@ -8,6 +8,7 @@ import { NextRequest, NextResponse } from "next/server";
  * @param request
  *  - name      {string}
  *  - isActive  {boolean}
+ *  - isLocal   {boolean}
  */
 export async function GET(request: NextRequest) {
   const {
@@ -15,10 +16,19 @@ export async function GET(request: NextRequest) {
   } = request;
   const rawSearchedName = searchParams.get("name");
   const rawIsActive = searchParams.get("isActive");
+  const rawIsLocal = searchParams.get("isLocal");
+
   const isActive = rawIsActive
     ? rawIsActive === "true"
       ? true
       : rawIsActive === "false"
+        ? false
+        : null
+    : null;
+  const isLocal = rawIsLocal
+    ? rawIsLocal === "true"
+      ? true
+      : rawIsLocal === "false"
         ? false
         : null
     : null;
@@ -33,6 +43,7 @@ export async function GET(request: NextRequest) {
       mode: "insensitive",
     },
     ...(isActive !== null ? { isActive } : {}),
+    ...(isLocal !== null ? { isLocal } : {}),
   };
   const [count, organizations] = await prisma.$transaction([
     prisma.organization.count({

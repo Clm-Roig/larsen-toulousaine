@@ -39,7 +39,9 @@ export async function PUT(request: NextRequest) {
     id,
     city,
     countryCode,
+    facebookUrl,
     genres,
+    instagramUrl,
     isADJ,
     isATribute,
     isLocal,
@@ -63,9 +65,11 @@ export async function PUT(request: NextRequest) {
       data: Prisma.validator<Prisma.BandUpdateInput>()({
         city: city,
         countryCode: isLocal ? LOCAL_COUNTRY_CODE : countryCode,
+        facebookUrl: facebookUrl,
         genres: {
           set: genres.map((gId) => ({ id: gId })),
         },
+        instagramUrl: instagramUrl,
         isADJ: isADJ,
         isATribute: isATribute,
         isLocal: isLocal,

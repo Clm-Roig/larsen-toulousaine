@@ -22,19 +22,21 @@ enum PlaceSize {
 }
 
 model Band {
-  id          String        @id @default(cuid())
-  createdAt   DateTime      @default(now()) @map(name: "created_at")
-  updatedAt   DateTime?     @updatedAt @map(name: "updated_at")
-  name        String
-  genres      Genre[]
-  gigs        BandsOnGigs[]
-  isLocal     Boolean       @default(false)
-  countryCode String?
-  regionCode  String?
-  city        String?
-  isATribute  Boolean       @default(false)
-  isADJ       Boolean       @default(false)
-  isSafe      Boolean       @default(true)
+  id           String        @id @default(cuid())
+  createdAt    DateTime      @default(now()) @map(name: "created_at")
+  updatedAt    DateTime?     @updatedAt @map(name: "updated_at")
+  name         String
+  genres       Genre[]
+  gigs         BandsOnGigs[]
+  isLocal      Boolean       @default(false)
+  countryCode  String?
+  regionCode   String?
+  city         String?
+  isATribute   Boolean       @default(false)
+  isADJ        Boolean       @default(false)
+  isSafe       Boolean       @default(true)
+  facebookUrl  String?
+  instagramUrl String?
 }
 
 model Gig {
@@ -110,14 +112,18 @@ model BandsOnGigs {
 }
 
 model Organization {
-  id        String   @id @default(cuid())
-  isActive  Boolean  @default(true)
-  link      String?
-  logoUrl   String?
-  name      String   @unique
-  createdAt DateTime @default(now()) @map(name: "created_at")
-  updatedAt DateTime @updatedAt @map(name: "updated_at")
-  author    User     @relation(fields: [authorId], references: [id])
-  authorId  String
-  gigs      Gig[]
+  id           String   @id @default(cuid())
+  isActive     Boolean  @default(true)
+  link         String?
+  logoUrl      String?
+  name         String   @unique
+  createdAt    DateTime @default(now()) @map(name: "created_at")
+  updatedAt    DateTime @updatedAt @map(name: "updated_at")
+  author       User     @relation(fields: [authorId], references: [id])
+  authorId     String
+  gigs         Gig[]
+  facebookUrl  String?
+  instagramUrl String?
+  contactText  String?
+  isLocal      Boolean  @default(true)
 }

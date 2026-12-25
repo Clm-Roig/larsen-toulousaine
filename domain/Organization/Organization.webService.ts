@@ -25,12 +25,14 @@ export type FormCreateOrganizationArgs = Omit<
 export const searchOrganizations = async (
   name: string | undefined,
   isActive: Boolean3ChoicesFormValue,
+  isLocal: Boolean3ChoicesFormValue,
   page?: number,
 ): Promise<{ organizations: OrganizationWithGigCount[]; count: number }> => {
   const nameParam = name ? `name=${encodeURIComponent(name)}` : null;
   const isActiveParam = isActive !== "" ? `isActive=${isActive}` : null;
+  const isLocalParam = isLocal !== "" ? `isLocal=${isLocal}` : null;
   const pageParam = page ? `page=${page}` : null;
-  const params = [nameParam, isActiveParam, pageParam]
+  const params = [nameParam, isActiveParam, isLocalParam, pageParam]
     .filter((p): p is string => !!p)
     .join("&");
   try {

@@ -34,9 +34,11 @@ const Assos = () => {
   const router = useRouter();
 
   const [searchedName, setSearchedName] = useState<string>("");
-  const [debouncedSearchedName] = useDebouncedValue(searchedName, 400);
   const [searchedIsActive, setSearchedIsActive] =
     useState<Boolean3ChoicesFormValue>("");
+  const [searchedIsLocal, setSearchedIsLocal] =
+    useState<Boolean3ChoicesFormValue>("");
+  const [debouncedSearchedName] = useDebouncedValue(searchedName, 400);
 
   const [editOpened, { open: openEdit, close: closeEdit }] =
     useDisclosure(false);
@@ -55,9 +57,20 @@ const Assos = () => {
     isFetching,
     isError,
   } = useQuery<{ organizations: OrganizationWithGigCount[]; count: number }>({
-    queryKey: ["organizations", page, debouncedSearchedName, searchedIsActive],
+    queryKey: [
+      "organizations",
+      page,
+      debouncedSearchedName,
+      searchedIsActive,
+      searchedIsLocal,
+    ],
     queryFn: async () =>
-      await searchOrganizations(debouncedSearchedName, searchedIsActive, page),
+      await searchOrganizations(
+        debouncedSearchedName,
+        searchedIsActive,
+        searchedIsLocal,
+        page,
+      ),
     placeholderData: keepPreviousData,
   });
 
@@ -83,6 +96,11 @@ const Assos = () => {
   ) => {
     handleOnSetPage(1);
     setSearchedIsActive(isActive);
+  };
+
+  const handleOnSearchedIsLocalChange = (isLocal: Boolean3ChoicesFormValue) => {
+    handleOnSetPage(1);
+    setSearchedIsLocal(isLocal);
   };
 
   const handleOnRowClick = (organizationId: Organization["id"]) => {
@@ -132,9 +150,11 @@ const Assos = () => {
           page={page + 1}
           pageTotal={Math.ceil((count ?? 0) / NB_OF_ORGANIZATIONS_PER_PAGE)}
           searchedIsActive={searchedIsActive}
+          searchedIsLocal={searchedIsLocal}
           searchedName={searchedName}
           setPage={handleOnSetPage}
           setSearchedIsActive={handleOnSearchedIsActiveChange}
+          setSearchedIsLocal={handleOnSearchedIsLocalChange}
           setSearchedName={handleOnSearchedNameChange}
         />
         <EditOrganizationDrawer

@@ -105,6 +105,7 @@ const BandPage = ({ params }: Props) => {
           <Stack>
             <Skeleton h={16} w={280} />
             <Skeleton h={16} w={280} />
+            <Skeleton h={16} w={280} />
           </Stack>
         </Flex>
         <GridViewSkeleton />

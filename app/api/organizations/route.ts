@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
     return toResponse(missingBodyError);
   }
 
-  const { isActive, link, logoUrl, name } = body;
+  const { facebookUrl, instagramUrl, isActive, link, logoUrl, name } = body;
   const logoFile = formData.get("file");
   const isLogoFileAFile = logoFile instanceof File;
   if (isLogoFileAFile && logoFile.size > MAX_IMAGE_SIZE) {
@@ -90,6 +90,8 @@ export async function POST(request: NextRequest) {
     const createdOrganization = await prisma.organization.create({
       data: Prisma.validator<Prisma.OrganizationCreateInput>()({
         author: { connect: { id: user.id } },
+        facebookUrl: facebookUrl,
+        instagramUrl: instagramUrl,
         isActive: isActive,
         link: link,
         logoUrl: blobImageUrl,

@@ -33,12 +33,14 @@ export function EditBandDrawer({
       id: "",
       city: null,
       countryCode: null,
-      name: "",
+      facebookUrl: "",
       genres: [],
+      instagramUrl: "",
       isADJ: false,
       isATribute: false,
       isLocal: false,
       isSafe: true,
+      name: "",
       regionCode: null,
     },
     validate: {
@@ -111,10 +113,18 @@ export function EditBandDrawer({
                 w: "100%",
                 ...form.getInputProps(`countryCode`),
               }}
+              facebookUrlProps={{
+                w: "100%",
+                ...form.getInputProps(`facebookUrl`),
+              }}
               genreProps={{
                 genres: genres ?? [],
                 w: "100%",
                 ...form.getInputProps(`genres`),
+              }}
+              instagramUrlProps={{
+                w: "100%",
+                ...form.getInputProps(`instagramUrl`),
               }}
               isADJProps={{
                 w: "100%",

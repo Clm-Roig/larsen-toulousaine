@@ -14,6 +14,7 @@ import {
   ActionIcon,
   rem,
   Tooltip,
+  Badge,
 } from "@mantine/core";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
@@ -21,7 +22,13 @@ import useScreenSize from "@/hooks/useScreenSize";
 import GridViewSkeleton from "@/components/GigList/GridViewSkeleton";
 import useBreadcrumbs from "@/hooks/useBreadcrumbs";
 import TopMenuBox from "@/components/GigList/GigCard/TopMenuBox";
-import { IconDots, IconEdit, IconTrash } from "@tabler/icons-react";
+import {
+  IconDots,
+  IconEdit,
+  IconHome,
+  IconTrash,
+  IconX,
+} from "@tabler/icons-react";
 import useSearchParams from "@/hooks/useSearchParams";
 import useDeleteOrganization from "@/hooks/useDeleteOrganization";
 import { useRouter } from "next/navigation";
@@ -109,7 +116,10 @@ const OrganizationPage = ({ params }: Props) => {
         <Skeleton h={32} w={280} />
         <Flex gap="md">
           <Skeleton h={200} w={500} />
-          <Skeleton h={16} w={280} />
+          <Stack>
+            <Skeleton h={16} w={280} />
+            <Skeleton h={16} w={280} />
+          </Stack>
         </Flex>
         <Flex direction={{ base: "column", md: "row" }} gap="sm" w="100%">
           <Stack>
@@ -185,6 +195,29 @@ const OrganizationPage = ({ params }: Props) => {
         size={isXSmallScreen ? "h3" : isSmallScreen ? "h2" : "h1"}
       >
         {organization.name}
+        &nbsp;
+        {organization.isLocal && (
+          <Badge
+            variant="outline"
+            p={4}
+            leftSection={<IconHome width={"1rem"} />}
+            style={{ display: "inline-flex" }} // Revert a Mantine fix, see here : https://github.com/mantinedev/mantine/pull/6629
+          >
+            Locale
+          </Badge>
+        )}
+        &nbsp;
+        {!organization.isActive && (
+          <Badge
+            variant="outline"
+            p={4}
+            color="red"
+            leftSection={<IconX width={"1rem"} />}
+            style={{ display: "inline-flex" }} // Revert a Mantine fix, see here : https://github.com/mantinedev/mantine/pull/6629
+          >
+            Inactive
+          </Badge>
+        )}
       </Title>
 
       <Flex mt="md" direction={{ base: "column", md: "row" }} gap={"md"}>

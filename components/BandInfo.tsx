@@ -10,6 +10,7 @@ import IsATributeBadge from "@/components/IsATributeBadge";
 import IsADJBadge from "@/components/IsADJBadge";
 import Metadata from "@/components/Metadata";
 import { GigDateDisplayMode } from "@/domain/Gig/Gig.type";
+import { SocialNetworks } from "./SocialNetworks";
 
 const Row = ({ children }: { children: ReactNode }) => (
   <Flex gap={{ base: "xs", sm: "md" }} align="center">
@@ -26,8 +27,10 @@ export default function BandInfo({ band }: Props) {
     city,
     countryCode,
     createdAt,
+    facebookUrl,
     genres,
     gigs,
+    instagramUrl,
     isADJ,
     isATribute,
     isLocal,
@@ -70,6 +73,7 @@ export default function BandInfo({ band }: Props) {
             {city && `, ${city}`}
           </Text>
         )}
+        <SocialNetworks facebookUrl={facebookUrl} instagramUrl={instagramUrl} />
       </Stack>
       <Title order={2} mb="xs">
         Concerts

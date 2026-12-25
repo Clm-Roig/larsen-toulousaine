@@ -29,10 +29,12 @@ interface Props {
   onRowClick?: (organizationId: Organization["id"]) => void;
   page: number;
   pageTotal: number;
-  searchedName: string;
   searchedIsActive: Boolean3ChoicesFormValue;
+  searchedIsLocal: Boolean3ChoicesFormValue;
+  searchedName: string;
   setPage: (value: number) => void;
   setSearchedIsActive: (value: Boolean3ChoicesFormValue) => void;
+  setSearchedIsLocal: (value: Boolean3ChoicesFormValue) => void;
   setSearchedName: (value: string) => void;
 }
 
@@ -46,9 +48,11 @@ export default function OrganizationTable({
   page,
   pageTotal,
   searchedIsActive,
+  searchedIsLocal,
   searchedName,
   setPage,
   setSearchedIsActive,
+  setSearchedIsLocal,
   setSearchedName,
 }: Props) {
   const canEdit = useHasPermission(Permission.EDIT_ORGANIZATION);
@@ -99,8 +103,10 @@ export default function OrganizationTable({
           <TableHeader
             searchedName={searchedName}
             searchedIsActive={searchedIsActive}
+            searchedIsLocal={searchedIsLocal}
             setSearchedName={setSearchedName}
             setSearchedIsActive={setSearchedIsActive}
+            setSearchedIsLocal={setSearchedIsLocal}
           />
           <Table.Tbody style={isLoading ? { filter: "blur(1px)" } : {}}>
             {organizations?.map((organization) => (
@@ -126,6 +132,15 @@ export default function OrganizationTable({
                     <IconX color="red" />
                   )}
                 </Table.Td>
+
+                <Table.Td ta="center">
+                  {organization.isLocal ? (
+                    <IconCheck color="green" />
+                  ) : (
+                    <IconX color="red" />
+                  )}
+                </Table.Td>
+
                 <Table.Td>{organization._count.gigs}</Table.Td>
                 {canEdit && (
                   <Table.Td>

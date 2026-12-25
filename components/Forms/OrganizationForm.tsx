@@ -21,14 +21,19 @@ import {
   INVALID_IMAGE_URL_ERROR_MSG,
   INVALID_URL_ERROR_MSG,
 } from "@/domain/errors";
+import { Organization } from "@prisma/client";
 
 interface OrganizationFormValues {
   id?: string;
-  name: string;
+  contactText: Organization["contactText"];
+  facebookUrl: Organization["facebookUrl"];
+  instagramUrl: Organization["instagramUrl"];
   isActive: boolean;
+  isLocal: boolean;
+  link: string | null;
   logoFile: File | null;
   logoUrl: string | null;
-  link: string | null;
+  name: string;
 }
 
 interface Props {
@@ -49,11 +54,16 @@ export default function OrganizationForm({
   const form = useForm<OrganizationFormValues>({
     initialValues: {
       id: initialValues?.id ?? "",
-      name: initialValues?.name ?? "",
+      // TODO: allow contactText edition
+      contactText: initialValues?.contactText ?? "",
+      facebookUrl: initialValues?.facebookUrl ?? "",
+      instagramUrl: initialValues?.instagramUrl ?? "",
       isActive: initialValues?.isActive ?? true,
+      isLocal: initialValues?.isLocal ?? true,
       link: initialValues?.link ?? "",
       logoFile: null,
       logoUrl: initialValues?.logoUrl ?? "",
+      name: initialValues?.name ?? "",
     },
     validateInputOnBlur: true,
     validate: {
@@ -84,11 +94,15 @@ export default function OrganizationForm({
     if (initialValues && form.values.id !== initialValues.id) {
       form.setValues({
         id: initialValues.id,
-        name: initialValues.name,
+        contactText: initialValues.contactText,
+        facebookUrl: initialValues.facebookUrl,
+        instagramUrl: initialValues.instagramUrl,
         isActive: initialValues.isActive,
+        isLocal: initialValues.isLocal,
         link: initialValues.link,
         logoFile: null,
         logoUrl: initialValues.logoUrl ?? "",
+        name: initialValues.name,
       });
     }
   }, [form, initialValues]);
@@ -111,7 +125,6 @@ export default function OrganizationForm({
           required
           {...form.getInputProps("name")}
         />
-
         <Checkbox
           label={
             form.values.isActive ? "Association active" : "Association inactive"
@@ -119,20 +132,38 @@ export default function OrganizationForm({
           checked={form.values.isActive}
           {...form.getInputProps("isActive", { type: "checkbox" })}
         />
+        <Checkbox
+          label={
+            form.values.isLocal
+              ? "Association locale"
+              : "Association non-locale"
+          }
+          checked={form.values.isLocal}
+          {...form.getInputProps("isLocal", { type: "checkbox" })}
+        />
         <TextInput
-          label="Lien web / Réseaux sociaux"
+          label="Lien web"
           placeholder="https://..."
           leftSection={<IconLink size={16} />}
           {...form.getInputProps("link")}
         />
-
+        <TextInput
+          label="Facebook"
+          placeholder="https://facebook.com/..."
+          leftSection={<IconLink size={16} />}
+          {...form.getInputProps("facebookUrl")}
+        />
+        <TextInput
+          label="Instagram"
+          placeholder="https://instagram.com/..."
+          leftSection={<IconLink size={16} />}
+          {...form.getInputProps("instagramUrl")}
+        />
         <Divider />
-
         <Text>
           Le logo doit <b>impérativement</b> être un fichier png noir sur fond
           transparent.
         </Text>
-
         <Stack gap={"sm"}>
           <FileInput
             label="Logo (Fichier)"
@@ -185,7 +216,6 @@ export default function OrganizationForm({
             }
           />
         </Stack>
-
         {imagePreview && (
           <OptimizedImage
             src={imagePreview || form.values.logoUrl}
