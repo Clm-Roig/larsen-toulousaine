@@ -71,7 +71,6 @@ const Header = ({ navbarOpened, toggleNavbar }: Props) => {
             />
           </Box>
         </Group>
-
         <Flex align="center" gap="md" justify="flex-end" style={{ flex: 1 }}>
           <GigSearchInput />
           {[

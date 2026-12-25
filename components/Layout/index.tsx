@@ -17,7 +17,7 @@ import {
 } from "@mantine/core";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useDisclosure, useHeadroom, useWindowScroll } from "@mantine/hooks";
+import { useDisclosure, useWindowScroll } from "@mantine/hooks";
 import Footer from "@/components/Layout/Footer";
 import classes from "./Layout.module.css";
 import { signOut, useSession } from "next-auth/react";
@@ -38,7 +38,6 @@ const Layout: FC<Props> = ({ children, title, withPaper }: Props) => {
   const [opened, { toggle }] = useDisclosure(false);
   const router = useRouter();
   const { status } = useSession();
-  const { pinned } = useHeadroom({ fixedAt: NAVBAR_HEIGHT * 2 });
 
   const childrenWithTitle = title ? (
     <>
@@ -58,7 +57,7 @@ const Layout: FC<Props> = ({ children, title, withPaper }: Props) => {
 
   return (
     <AppShell
-      header={{ height: NAVBAR_HEIGHT, collapsed: !pinned }}
+      header={{ height: NAVBAR_HEIGHT }}
       padding={{ base: "xs", sm: "md" }}
       navbar={{
         width: 120,
@@ -68,9 +67,7 @@ const Layout: FC<Props> = ({ children, title, withPaper }: Props) => {
       withBorder={false}
       className={classes.appShell}
     >
-      <AppShell.Header>
-        <Header navbarOpened={opened} toggleNavbar={toggle} />
-      </AppShell.Header>
+      <Header navbarOpened={opened} toggleNavbar={toggle} />
 
       <AppShell.Navbar p="xs" maw={250}>
         <Stack mt="sm">
