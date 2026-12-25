@@ -4,6 +4,8 @@ import { CompleteGig } from "@/domain/Gig/Gig.type";
 import { Metadata } from "next";
 import { OpenGraph } from "next/dist/lib/metadata/types/opengraph-types";
 
+const baseUrl = process.env.NEXT_PUBLIC_URL ?? "http://localhost:3000";
+
 /**
  *Get app metadata. If a title is provided, it automatically appends the suffix " ║ Larsen Toulousaine"
  * @param {Metadata} metadata
@@ -24,6 +26,7 @@ export const getMetadata = (
     description: "Votre agenda des concerts et festivals metal à Toulouse",
     icons: { icon: "icon.png" },
     manifest: "/manifest.json",
+    metadataBase: new URL(baseUrl),
     title:
       title ??
       "Larsen Toulousaine, votre agenda des concerts et festivals metal à Toulouse.",
