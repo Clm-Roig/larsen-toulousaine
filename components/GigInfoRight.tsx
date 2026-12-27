@@ -84,6 +84,17 @@ export default function GigInfoRight({ gig }: Props) {
       dayjs(date).format(isXSmallScreen ? "DD/MM/YYYY" : "dddd DD MMMM YYYY"),
     );
 
+  const mobileGeoUrl = `geo:${place.latitude},${place.longitude}?q=${encodeURIComponent(
+    `${place.name} ${addressAndCity}`,
+  )}`;
+
+  const desktopGoogleMapsParams = new URLSearchParams({
+    api: "1",
+    destination: `${place.latitude},${place.longitude}`,
+  });
+
+  const desktopUrl = `https://www.google.com/maps/dir/?${desktopGoogleMapsParams.toString()}`;
+
   return (
     <Flex direction="column" gap="md" w="100%">
       {isCanceled && (
@@ -218,13 +229,7 @@ export default function GigInfoRight({ gig }: Props) {
             <>
               <Text>{addressAndCity}</Text>
               {longitude && latitude && (
-                <ExternalLink
-                  href={
-                    isMobile()
-                      ? `geo:${place.latitude},${place.longitude}?q=${place.name} ${addressAndCity}`
-                      : `https://citymapper.com/directions?endcoord=${place.latitude},${place.longitude}&endname=${place.name}&endaddress=${place.address}`
-                  }
-                >
+                <ExternalLink href={isMobile() ? mobileGeoUrl : desktopUrl}>
                   S&apos;y rendre
                 </ExternalLink>
               )}
