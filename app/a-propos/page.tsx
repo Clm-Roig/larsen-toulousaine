@@ -23,8 +23,8 @@ export default function Page() {
             <ExternalLink href="https://metalorgie.com">
               Metalorgie
             </ExternalLink>
-            {`. Les annonces de concerts sont dispersées entre différents réseaux,
-            pages et groupes Facebook. Nous souhaitons donc agréger toutes ces
+            {`. Les annonces de concerts sont dispersées entre différents réseaux sociaux et sites web. 
+            Nous souhaitons donc agréger toutes cess
             infos sur un site web clair, pratique et ergonomique.`}
           </Text>
           <Title order={2}>Principe de fonctionnement</Title>
@@ -43,7 +43,7 @@ export default function Page() {
 			ou concerts si elle estime que des personnes faisant partie des groupes et du staff des salles 
 			ont eu des comportements ou paroles problématiques. Ces comportements sont laissés à la libre 
 			appréciation des modérateur·rices qui en discutent en interne, selon leurs propres critères et 
-			sur la base d'informations qu'iels estiment pertinentes.`}
+			sur la base d'informations qu'iels estiment pertinentes (témoignages, décisions de justice, réactions des concerné·es...).`}
           </Text>
           <Title order={2}>Financement</Title>
           <Text ta="justify">
