@@ -4,7 +4,7 @@ import {
   gigToGigTypeString,
 } from "@/domain/Gig/Gig.service";
 import { GigPreview } from "@/domain/Gig/Gig.type";
-import { useComputedColorScheme, useMantineTheme } from "@mantine/core";
+import { useComputedColorScheme } from "@mantine/core";
 import {
   AddToCalendarButton,
   AddToCalendarButtonType,
@@ -20,9 +20,8 @@ export default function AddGigToCalendarButton({
   gig,
   ...calendarProps
 }: Props) {
-  const theme = useMantineTheme();
   const computedColorSchem = useComputedColorScheme("light");
-  const style = `--btn-underline: ${theme.colors.primary[6]} !important;`;
+  const style = `--btn-underline: var(--mantine-primary-color-filled) !important;`;
   const { date, endDate, imageUrl, place } = gig;
   const gigTitle = getGigTitle(gig);
   const gigType = gigToGigTypeString(gig);
