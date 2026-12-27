@@ -253,16 +253,13 @@ export default function GigInfoRight({ gig }: Props) {
           <Divider orientation="vertical" />
           <Text>
             Organisé par{" "}
-            {organization.link ? (
-              <ExternalLink
-                href={organization.link}
-                aria-label="Lien de l'association"
-              >
-                {organization.name}
-              </ExternalLink>
-            ) : (
-              organization.name
-            )}
+            <Anchor
+              component={Link}
+              href={`assos/${organization.id}`}
+              aria-label={`Page Larsen Toulousaine de l'association ${organization.name}`}
+            >
+              {organization.name}
+            </Anchor>
           </Text>
         </Row>
       )}
